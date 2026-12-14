@@ -1,0 +1,60 @@
+# Runs his benchmark gap table once, on his click (Actions, "Benchmark gap table", "Run workflow").
+# No key is stored: GitHub's short-lived identity token is exchanged for an Anthropic token (workload identity
+# federation), under the federation rule he creates in the Claude Console for this repository's main branch.
+# The four ids below are not secrets; they were copied from his Console (rule "incident2chaos-gap-table", Mon Dec 14, 2026).
+# The rule matches only this repository, its main branch and a workflow_dispatch run, with the narrow workspace:inference scope.
+name: Benchmark gap table
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model that applies his rule"
+        type: choice
+        options:
+          - claude-opus-5-5
+          - claude-fable-5-2
+        default: claude-opus-5-5
+      limit:
+        description: "Rows to run (0 = all 294; 3 = a trial)"
+        type: string
+        default: "3"
+permissions:
+  id-token: write
+  contents: write  # only to push this run's three result files to the branch gap-results-<model>
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_012myxsZYoLp3unxfffdCPEc
+      ANTHROPIC_ORGANIZATION_ID: eb23e0e5-1c96-44bd-b306-fe8fbb3aa211
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01NDoauok6RT7CQwViMzdW8G
+      ANTHROPIC_WORKSPACE_ID: wrkspc_01L9rXKn3xKeVCmrVCkCzfEy
+      ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/gha-jwt
+      MODEL: ${{ inputs.model }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply his matching rule to every counted row
+        run: |
+          pip install anthropic==2.21.0
+          ( while true; do curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"; sleep 240; done ) &
+          sleep 5
+          python3 benchmark_gap/classify.py benchmark_gap/rows.jsonl dataset/codebook.md benchmark_gap/matching_rule.md results.jsonl
+          python3 benchmark_gap/coverage.py results.jsonl dataset/codebook.md coverage.csv not_credited.json
+      - name: Keep the results on a branch of their own (never main)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "gap-results-$MODEL-$LIMIT"
+          mkdir -p "results/$MODEL" && mv results.jsonl coverage.csv not_credited.json "results/$MODEL/"
+          git add -f "results/$MODEL"
+          git commit -m "Benchmark gap table results, $MODEL, run $GITHUB_RUN_ID"
+          git push -f origin "gap-results-$MODEL-$LIMIT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-gap-table-${{ inputs.model }}
+          path: results/${{ inputs.model }}/
