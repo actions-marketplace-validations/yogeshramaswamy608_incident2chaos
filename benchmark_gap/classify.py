@@ -25,14 +25,18 @@ def ask(row):
     if not KEY: return user, None
     for attempt in range(5):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=400, system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}], messages=[{"role": "user", "content": user}])
+            r = client.messages.create(model=MODEL, max_tokens=4000, system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}], messages=[{"role": "user", "content": user}])
             text = "".join(b.text for b in r.content if b.type == "text")
+            if "{" not in text:  # say why there is no answer: the stop reason and the kinds of blocks returned
+                raise ValueError("no JSON in the answer; stop_reason=%s; blocks=%s; text=%r" % (r.stop_reason, [b.type for b in r.content], text[:200]))
             return user, (json.loads(text[text.index("{"):text.rindex("}") + 1]), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "cache_read_input_tokens": getattr(r.usage, "cache_read_input_tokens", 0) or 0, "cache_creation_input_tokens": getattr(r.usage, "cache_creation_input_tokens", 0) or 0})
         except Exception as e:
             if attempt == 4: return user, ({"status": "error", "classes": [], "plausible": [], "reason": str(e)[:300]}, {})
-            time.sleep(10 * (attempt + 1))
+            time.sleep(0 if os.environ.get("FAST_TEST") else 10 * (attempt + 1))
 rows = [json.loads(l) for l in open(ROWS, encoding="utf-8")]
 todo = [r for r in rows if r["set"] != "sregym_reference"]
+LIMIT = int(os.environ.get("LIMIT", "0") or 0)  # a trial run on the first LIMIT rows; 0 means every counted row
+if LIMIT: todo = todo[:LIMIT]
 chars = 0; out = open(OUT, "w", encoding="utf-8"); used = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
 errors_in_a_row = 0
 for r in todo:
