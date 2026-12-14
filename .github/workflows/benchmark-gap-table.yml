@@ -14,6 +14,10 @@ on:
           - claude-opus-5-5
           - claude-fable-5-2
         default: claude-opus-5-5
+      limit:
+        description: "Rows to run (0 = all 294; 3 = a trial)"
+        type: string
+        default: "3"
 permissions:
   id-token: write
   contents: write  # only to push this run's three result files to the branch gap-results-<model>
@@ -28,6 +32,7 @@ jobs:
       ANTHROPIC_WORKSPACE_ID: wrkspc_01L9rXKn3xKeVCmrVCkCzfEy
       ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/gha-jwt
       MODEL: ${{ inputs.model }}
+      LIMIT: ${{ inputs.limit }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -44,11 +49,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "gap-results-$MODEL"
+          git checkout -B "gap-results-$MODEL-$LIMIT"
           mkdir -p "results/$MODEL" && mv results.jsonl coverage.csv not_credited.json "results/$MODEL/"
           git add -f "results/$MODEL"
           git commit -m "Benchmark gap table results, $MODEL, run $GITHUB_RUN_ID"
-          git push -f origin "gap-results-$MODEL"
+          git push -f origin "gap-results-$MODEL-$LIMIT"
       - uses: actions/upload-artifact@v4
         with:
           name: benchmark-gap-table-${{ inputs.model }}
