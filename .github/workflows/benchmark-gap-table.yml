@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Apply his matching rule to every counted row
         run: |
-          pip install anthropic
+          pip install anthropic==2.21.0
           ( while true; do curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE"; sleep 240; done ) &
           sleep 5
           python3 benchmark_gap/classify.py benchmark_gap/rows.jsonl dataset/codebook.md benchmark_gap/matching_rule.md results.jsonl
