@@ -2,6 +2,7 @@
 # counts, using his codebook (dataset/codebook.md of this repository) and Claude through the Anthropic API.
 # It signs in with no stored key: GitHub's short-lived identity token is exchanged for an Anthropic token
 # (workload identity federation; the SDK reads the ANTHROPIC_* settings the workflow sets).
+# The system prompt (his rule and codebook, the same for every row) is cached, so it is billed in full once.
 # Without those settings it runs dry: it writes the prompts and the token estimate and calls nothing.
 import json, os, sys, time
 ROWS, CODEBOOK, RULE, OUT = sys.argv[1:5]
@@ -24,15 +25,15 @@ def ask(row):
     if not KEY: return user, None
     for attempt in range(5):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=400, temperature=0, system=SYSTEM, messages=[{"role": "user", "content": user}])
+            r = client.messages.create(model=MODEL, max_tokens=400, temperature=0, system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}], messages=[{"role": "user", "content": user}])
             text = "".join(b.text for b in r.content if b.type == "text")
-            return user, (json.loads(text[text.index("{"):text.rindex("}") + 1]), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens})
+            return user, (json.loads(text[text.index("{"):text.rindex("}") + 1]), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "cache_read_input_tokens": getattr(r.usage, "cache_read_input_tokens", 0) or 0, "cache_creation_input_tokens": getattr(r.usage, "cache_creation_input_tokens", 0) or 0})
         except Exception as e:
             if attempt == 4: return user, ({"status": "error", "classes": [], "plausible": [], "reason": str(e)[:300]}, {})
             time.sleep(10 * (attempt + 1))
 rows = [json.loads(l) for l in open(ROWS, encoding="utf-8")]
 todo = [r for r in rows if r["set"] != "sregym_reference"]
-chars = 0; out = open(OUT, "w", encoding="utf-8"); used = {"input_tokens": 0, "output_tokens": 0}
+chars = 0; out = open(OUT, "w", encoding="utf-8"); used = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
 errors_in_a_row = 0
 for r in todo:
     user, res = ask(r); chars += len(SYSTEM) + len(user)
