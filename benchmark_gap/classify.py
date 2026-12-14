@@ -25,7 +25,7 @@ def ask(row):
     if not KEY: return user, None
     for attempt in range(5):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=400, temperature=0, system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}], messages=[{"role": "user", "content": user}])
+            r = client.messages.create(model=MODEL, max_tokens=400, system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}], messages=[{"role": "user", "content": user}])
             text = "".join(b.text for b in r.content if b.type == "text")
             return user, (json.loads(text[text.index("{"):text.rindex("}") + 1]), {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "cache_read_input_tokens": getattr(r.usage, "cache_read_input_tokens", 0) or 0, "cache_creation_input_tokens": getattr(r.usage, "cache_creation_input_tokens", 0) or 0})
         except Exception as e:
