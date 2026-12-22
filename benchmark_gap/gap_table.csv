@@ -1,0 +1,21 @@
+class,fault class,injectable by Chaos Mesh or LitmusChaos,AIOpsLab,"SREGym, 90 published",ITBench,"SREGym, repository only","Published lists, rows",Covered by the published lists,Covered with repository-only rows
+F1,Process or pod crash,A,4,0,0,0,4,yes,yes
+F2,"Node, VM or instance loss",A,0,1,0,0,1,yes,yes
+F3,Zone or data-center loss,P,0,0,0,0,0,no,no
+F4,Region-wide or provider control-plane loss,N,0,0,0,0,0,no,no
+F5,Network latency,A,1,0,0,0,1,yes,yes
+F6,"Packet loss, corruption or duplication",A,1,0,0,0,1,yes,yes
+F7,Network partition or link loss between components,A,0,1,1,2,2,yes,yes
+F8,Network capacity saturation,P,0,0,0,0,0,no,no
+F9,DNS resolution failure,A,0,7,1,4,8,yes,yes
+F10,CPU exhaustion,A,1,1,0,2,2,yes,yes
+F11,Memory exhaustion or leak,A,0,1,0,3,1,yes,yes
+F12,"Storage fault: disk full, I/O errors or latency, volume loss",A,0,1,1,1,2,yes,yes
+F13,Clock or time fault,A,0,0,0,1,0,no,yes
+F14,Error responses or exceptions from a service,A,0,0,0,0,0,no,no
+F15,Bad configuration state spread to running systems,P,7,40,12,56,59,yes,yes
+F16,"A dependency inside the provider becomes unavailable, as the report states",P,0,4,1,2,5,yes,yes
+F17,"Credential, certificate or authentication failure",P,2,4,2,10,8,yes,yes
+F18,"Software resource limit hit: connection pool, thread pool, file handles, quota or rate limit inside a service",P,0,1,0,10,1,yes,yes
+F19,Data corruption or inconsistent state,A,0,1,0,6,1,yes,yes
+F20,"Overload or retry storm: queues back up or clients retry, from demand or from a failure, whether or not the system recovered alone",P,1,3,0,4,4,yes,yes
