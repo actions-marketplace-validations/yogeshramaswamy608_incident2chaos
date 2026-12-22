@@ -1,12 +1,12 @@
 # Benchmark gap table: which of 20 real-incident fault classes three AI SRE benchmarks inject
 
-Released Mon Dec 21, 2026 by pull request 22, which Yogesh Ramaswamy merged that day. Lines marked [C] were drafted by Claude from the project record; Yogesh Ramaswamy read every one of them line by line and changed none: the lines of the first draft on Sat Dec 19, 2026, and the three lines marked [C, Mon Dec 21, 2026] (two under "Near neighbours", one under "incident2chaos's own recipes") on Mon Dec 21, 2026. Lines under "His reading" are his words as he typed them.
+Released Mon Dec 21, 2026 by pull request 22, which Yogesh Ramaswamy merged that day. Lines marked [C] were drafted by Claude from the project record; Yogesh Ramaswamy read every one of them line by line and changed none: the lines of the first draft on Sat Dec 19, 2026, and the three lines marked [C, Mon Dec 21, 2026] (two under "Near neighbours", one under "incident2chaos's own recipes") on Mon Dec 21, 2026. The line marked [C, Mon Dec 21, 2026, after the release] came with a later pull request the same evening, and he read it before he merged that pull request. Lines under "His reading" are his words as he typed them, and so is his reply quoted under "SREGym's answer to his first question".
 
 ## Who did what
 
-Yogesh Ramaswamy: the question; the 20 fault classes of the codebook and its version 4 change (Chaos Mesh PodChaos pod-failure moved from F2 to F1, in his words: "The fault makes the selected pod unavailable. The underlying node remains operational. I'd reserve F2 for faults that directly cause the loss of a node, virtual machine or instance."); the matching rule and which rows count (benchmark_gap/matching_rule.md, word for word); the choice to label all 294 rows himself, blind; all 294 final labels, including his reasons for rows 59, 80 and 141; the reading of the results below, and his three answers of Thu Dec 17, 2026 (the pin kept, each benchmark on its own, what the gaps mean and his first question to a maintainer); his line-by-line read of every [C] line of this file (Sat Dec 19, 2026, and the three later lines on Mon Dec 21, 2026).
+Yogesh Ramaswamy: the question; the 20 fault classes of the codebook and its version 4 change (Chaos Mesh PodChaos pod-failure moved from F2 to F1, in his words: "The fault makes the selected pod unavailable. The underlying node remains operational. I'd reserve F2 for faults that directly cause the loss of a node, virtual machine or instance."); the matching rule and which rows count (benchmark_gap/matching_rule.md, word for word); the choice to label all 294 rows himself, blind; all 294 final labels, including his reasons for rows 59, 80 and 141; the reading of the results below, and his three answers of Thu Dec 17, 2026 (the pin kept, each benchmark on its own, what the gaps mean and his first question to a maintainer); his line-by-line read of every [C] line of this file (Sat Dec 19, 2026, and the later lines on Mon Dec 21, 2026); his first question as he posted it to SREGym's maintainers on Mon Dec 21, 2026, and his reply there, in his own words.
 
-Claude (Anthropic): [C] the fault lists of the three benchmarks at pinned commits; two model runs of his rule on every row (Opus 5.5 and Fable 5.2, Mon Dec 14, 2026, codebook version 3); the blind sheet; the scripts that compare his labels with the runs and build this table; the check of every row against its source; the literature search; the draft of this file's other lines.
+Claude (Anthropic): [C] the fault lists of the three benchmarks at pinned commits; two model runs of his rule on every row (Opus 5.5 and Fable 5.2, Mon Dec 14, 2026, codebook version 3); the blind sheet; the scripts that compare his labels with the runs and build this table; the check of every row against its source; the literature search; the draft of this file's other lines; the line that records SREGym's answer. Before he wrote his reply to that answer, Claude named the points it had to answer, and afterwards checked its statements against this table; the words are his.
 
 ## His reading
 
@@ -85,6 +85,14 @@ I’d prioritize F14 because both tools support it directly, and we can verify i
 My first question to a benchmark maintainer would be:
 
 **Does any existing scenario deliberately return an error response or raise a service exception? If so, which injector produces it, and how does the test verify it?**
+
+## SREGym's answer to his first question
+
+[C, Mon Dec 21, 2026, after the release] He posted that question to SREGym's maintainers the evening this table was released (github.com/SREGym/SREGym/issues/1279). Jackson Clark, first author of the SREGym paper (arXiv 2605.07161), answered within ten minutes and closed the issue. He asked which fault was meant, and wrote that SREGym deliberately does not use chaos engineering tools for its problems, because "they only simulate failure symptoms and have no real root cause", so that an agent has nothing to fix; he points to section 4 of that paper. Read beside the table: rule V5 of codebook version 4 codes errors returned with no stated cause as F14 and sends a stated credential failure, unavailable dependency or corrupt data to its own class, so a problem built on a stated defect is matched to that defect's class (SREGym's valkey_auth_disruption, an invalidated password, is F17 here). The 0 for SREGym under F14 therefore means that none of its descriptions states the deliberate injection of error responses or exceptions. It does not mean that none of its problems ends in an error response, and SREGym's authors leave symptom-only injection out by design. No count in the table changes.
+
+His reply on the issue, in his words:
+
+> I meant F14, my label for error responses or exceptions from a service. I’ve read Section 4, and I wasn’t suggesting that SREGym adopt a chaos engineering tool. I classify each scenario by the faults it deliberately introduces, and the SREGym descriptions I reviewed didn’t establish F14 coverage.
 
 ## The table
 
