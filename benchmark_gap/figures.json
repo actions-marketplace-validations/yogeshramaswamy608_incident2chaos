@@ -1,0 +1,21 @@
+{
+ "figures": {
+  "agreed": 205,
+  "his_eq_agreed": 144,
+  "diff": 89,
+  "his_eq_fable": 54,
+  "his_eq_opus": 15,
+  "neither": 20
+ },
+ "his_statuses": {
+  "matched": 198,
+  "unmatched": 42,
+  "ambiguous": 54
+ },
+ "rows_by_set": {
+  "sregym_repo": 147,
+  "sregym_paper": 90,
+  "aiopslab": 31,
+  "itbench": 26
+ }
+}
