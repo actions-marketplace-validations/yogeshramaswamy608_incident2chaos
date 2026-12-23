@@ -195,4 +195,4 @@ How the corpus was coded: a large language model proposed the labels of all 437 
 
 This lab is licensed CC BY 4.0. The timing, the setup notes and the answer key are in `INSTRUCTOR.md` beside this file; it sits in a public repository, so students can read it too.
 
-Written under the direction of Yogesh Ramaswamy, author of incident2chaos, by Claude, a large language model from Anthropic, and moved on Nov 25, 2026 to release 0.2.1 and to three GitHub reports, since the corpus no longer holds the Cloudflare reports of the first version. Parts 0 to 3 were run against the code of release 0.2.1 and checked by the script run_lab.py; the workflow lab-check runs all five parts, Part 4 included, on a GitHub runner.
+Written under the direction of Yogesh Ramaswamy, author of incident2chaos, by a large language model from Anthropic (Claude Opus 5.5), and moved on Nov 25, 2026 to release 0.2.1 and to three GitHub reports, since the corpus no longer holds the Cloudflare reports of the first version. Parts 0 to 3 were run against the code of release 0.2.1 and checked by the script run_lab.py; the workflow lab-check runs all five parts, Part 4 included, on a GitHub runner.

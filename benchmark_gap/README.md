@@ -235,7 +235,7 @@ gap_table_corrected.csv and gap_table_rows_corrected.csv: the same table and row
 
 ## Three figures beside the table
 
-The two model runs (Claude Opus 5.5 and Claude Fable 5.2, Mon Dec 14, 2026, codebook version 3) agree on 205 of the 294 rows. His label equals the agreed label on 144 of those 205 (70.2%). On the 89 rows where the runs differ, his label equals Fable 5.2's on 54, Opus 5.5's on 15 and neither on 20. Both runs are released, each label in gap_table_rows.csv; the table itself rests only on his labels.
+The two model runs (Opus 5.5 and Fable 5.2, Mon Dec 14, 2026, codebook version 3) agree on 205 of the 294 rows. His label equals the agreed label on 144 of those 205 (70.2%). On the 89 rows where the runs differ, his label equals Fable 5.2's on 54, Opus 5.5's on 15 and neither on 20. Both runs are released, each label in gap_table_rows.csv; the table itself rests only on his labels.
 
 ## What was counted
 
