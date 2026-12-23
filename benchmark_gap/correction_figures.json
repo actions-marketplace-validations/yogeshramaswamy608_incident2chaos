@@ -1,0 +1,533 @@
+{
+ "reviewed_rows": [
+  4,
+  22,
+  45,
+  48,
+  50,
+  58,
+  59,
+  68,
+  80,
+  97,
+  98,
+  100,
+  103,
+  108,
+  138,
+  141,
+  164,
+  182,
+  191,
+  226,
+  244
+ ],
+ "flag_rows": [
+  22,
+  45,
+  58,
+  59,
+  68,
+  97,
+  98,
+  100,
+  103,
+  108,
+  138,
+  141,
+  164,
+  182,
+  226,
+  244
+ ],
+ "cross_checked_rows": [
+  50,
+  191
+ ],
+ "rows_examined_apart": [
+  4,
+  48,
+  80
+ ],
+ "changed_rows": [
+  22,
+  45,
+  48,
+  59,
+  68,
+  80,
+  97,
+  100,
+  103,
+  108,
+  138,
+  141,
+  164,
+  182,
+  191,
+  226,
+  244
+ ],
+ "unchanged_rows": [
+  4,
+  50,
+  58,
+  98
+ ],
+ "situations": {
+  "The implementation establishes the deliberate injection of a codebook fault.": [
+   45,
+   48,
+   50,
+   59,
+   80,
+   97,
+   100,
+   103,
+   141,
+   164,
+   182,
+   226
+  ],
+  "The implementation introduces a mechanism outside the current codebook.": [
+   4,
+   22,
+   58,
+   68,
+   98,
+   108,
+   191
+  ],
+  "The benchmark\u2019s configuration does not establish activation of the intended fault.": [
+   138,
+   244
+  ]
+ },
+ "statuses_description_level": {
+  "matched": 198,
+  "unmatched": 42,
+  "ambiguous": 54
+ },
+ "statuses_corrected": {
+  "matched": 208,
+  "unmatched": 47,
+  "ambiguous": 39
+ },
+ "f14_rows_corrected": [
+  48,
+  59,
+  80,
+  100,
+  141,
+  182,
+  226
+ ],
+ "coverage_description_level": {
+  "AIOpsLab": {
+   "entries": 31,
+   "classes_covered": 7,
+   "covered": [
+    "F1",
+    "F5",
+    "F6",
+    "F10",
+    "F15",
+    "F17",
+    "F20"
+   ],
+   "not_covered": [
+    "F2",
+    "F3",
+    "F4",
+    "F7",
+    "F8",
+    "F9",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F16",
+    "F18",
+    "F19"
+   ]
+  },
+  "SREGym published": {
+   "entries": 90,
+   "classes_covered": 12,
+   "covered": [
+    "F2",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F13",
+    "F14"
+   ]
+  },
+  "ITBench": {
+   "entries": 26,
+   "classes_covered": 6,
+   "covered": [
+    "F7",
+    "F9",
+    "F12",
+    "F15",
+    "F16",
+    "F17"
+   ],
+   "not_covered": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F10",
+    "F11",
+    "F13",
+    "F14",
+    "F18",
+    "F19",
+    "F20"
+   ]
+  },
+  "SREGym repository-only": {
+   "entries": 147,
+   "classes_covered": 12,
+   "covered": [
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F14"
+   ]
+  },
+  "SREGym published and repository-only": {
+   "entries": 237,
+   "classes_covered": 13,
+   "covered": [
+    "F2",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F14"
+   ]
+  },
+  "Three published benchmark lists": {
+   "entries": 147,
+   "classes_covered": 15,
+   "covered": [
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F3",
+    "F4",
+    "F8",
+    "F13",
+    "F14"
+   ]
+  },
+  "Expanded analysis": {
+   "entries": 294,
+   "classes_covered": 16,
+   "covered": [
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F3",
+    "F4",
+    "F8",
+    "F14"
+   ]
+  }
+ },
+ "coverage_corrected": {
+  "AIOpsLab": {
+   "entries": 31,
+   "classes_covered": 9,
+   "covered": [
+    "F1",
+    "F5",
+    "F6",
+    "F10",
+    "F11",
+    "F14",
+    "F15",
+    "F17",
+    "F20"
+   ],
+   "not_covered": [
+    "F2",
+    "F3",
+    "F4",
+    "F7",
+    "F8",
+    "F9",
+    "F12",
+    "F13",
+    "F16",
+    "F18",
+    "F19"
+   ]
+  },
+  "SREGym published": {
+   "entries": 90,
+   "classes_covered": 14,
+   "covered": [
+    "F2",
+    "F5",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F3",
+    "F4",
+    "F6",
+    "F8",
+    "F13"
+   ]
+  },
+  "ITBench": {
+   "entries": 26,
+   "classes_covered": 6,
+   "covered": [
+    "F7",
+    "F9",
+    "F12",
+    "F15",
+    "F16",
+    "F17"
+   ],
+   "not_covered": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8",
+    "F10",
+    "F11",
+    "F13",
+    "F14",
+    "F18",
+    "F19",
+    "F20"
+   ]
+  },
+  "SREGym repository-only": {
+   "entries": 147,
+   "classes_covered": 13,
+   "covered": [
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F8"
+   ]
+  },
+  "SREGym published and repository-only": {
+   "entries": 237,
+   "classes_covered": 15,
+   "covered": [
+    "F2",
+    "F5",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F1",
+    "F3",
+    "F4",
+    "F6",
+    "F8"
+   ]
+  },
+  "Three published benchmark lists": {
+   "entries": 147,
+   "classes_covered": 16,
+   "covered": [
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F3",
+    "F4",
+    "F8",
+    "F13"
+   ]
+  },
+  "Expanded analysis": {
+   "entries": 294,
+   "classes_covered": 17,
+   "covered": [
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ],
+   "not_covered": [
+    "F3",
+    "F4",
+    "F8"
+   ]
+  }
+ },
+ "not_covered_published_corrected": [
+  "F3",
+  "F4",
+  "F8",
+  "F13"
+ ],
+ "not_covered_expanded_corrected": [
+  "F3",
+  "F4",
+  "F8"
+ ],
+ "his_reading_checked": "every count of his reading of Tue Dec 22, 2026 equals the count built here"
+}
