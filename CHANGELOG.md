@@ -9,6 +9,7 @@ A documentation release. The tool's code and the data files are unchanged; no la
 - `docs/action-author-choices.md` is new: the author's six answers and his decisions for the GitHub Action of release 0.3.0, in his own words.
 - `dataset/` holds the files of Zenodo dataset version 2.0.2, which carries the same two documentation changes and no change to a data file.
 - The README's install lines name release 0.4.1, and `tools/coverage_report.py` writes the report's closing paragraphs in the same form; rerun at this release it gives the report's figures unchanged.
+- `benchmark_gap/`, the benchmark gap table, is in a release for the first time: which of the 20 fault classes the problem lists of AIOpsLab, SREGym and ITBench inject, released Dec 21, 2026 and corrected by the author's implementation-level review on Dec 23, 2026 (`benchmark_gap/README.md`). `benchmark_gap/matching_rule.md` now notes the one count of his that differs from the table, and the page has a license section.
 
 ## 0.4.0, Dec 11, 2026
 
