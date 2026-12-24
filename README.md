@@ -13,7 +13,7 @@ The tool comes with the coded corpus of the study “Which Real Cloud Failures C
 You need Python 3.9 or later. The package is on PyPI: https://pypi.org/project/incident2chaos/
 
 ```bash
-pip install incident2chaos==0.4.0
+pip install incident2chaos==0.4.1
 incident2chaos faults
 ```
 
@@ -22,7 +22,7 @@ incident2chaos faults
 Take the Azure Storage incident of Nov 13, 2024, when Blob and Data Lake storage accounts were unreachable in several regions. Its review is coded in `examples/azure-storage-2024-11-13.yaml`: trigger T3, primary fault F9 (DNS resolution failure), then F15, F16 and F14.
 
 ```bash
-curl -sLO https://raw.githubusercontent.com/yogeshramaswamy608/incident2chaos/v0.4.0/examples/azure-storage-2024-11-13.yaml
+curl -sLO https://raw.githubusercontent.com/yogeshramaswamy608/incident2chaos/v0.4.1/examples/azure-storage-2024-11-13.yaml
 incident2chaos generate --report azure-storage-2024-11-13.yaml --all-faults \
   --namespace shop --label app=checkout --dependency-label app=orders-db \
   --host mystorageaccount.blob.core.windows.net --out storage-experiments.yaml
@@ -55,7 +55,7 @@ Of the 20 classes, Krkn injects 10 directly, 8 by approximation and 2 not at all
 | None | F4 (Power Outage reaches one cluster, not a region or a provider's control plane), F13 (at commit 4d67540, Time Scenarios sets no clock) |
 
 ```bash
-pip install incident2chaos==0.4.0
+pip install incident2chaos==0.4.1
 incident2chaos generate --corpus-id 31 --tool krkn --all-faults \
   --namespace shop --label app=checkout --out-dir krkn-scenarios
 ```
@@ -68,10 +68,10 @@ The Krkn options: `--cloud` gives the `cloud_type` of the node scenarios (F2; `a
 
 ## As a kubectl plugin
 
-On Linux and macOS, with Python 3.9 or later on the PATH as `python3`, the tool also runs as a kubectl plugin. The GitHub release v0.4.0 carries it as the archive `kubectl-incident2chaos.tar.gz`, which holds the plugin file `kubectl-incident2chaos` (the tool and the pure Python part of PyYAML) and its license files:
+On Linux and macOS, with Python 3.9 or later on the PATH as `python3`, the tool also runs as a kubectl plugin. The GitHub release v0.4.1 carries it as the archive `kubectl-incident2chaos.tar.gz`, which holds the plugin file `kubectl-incident2chaos` (the tool and the pure Python part of PyYAML) and its license files:
 
 ```bash
-curl -fsSLO https://github.com/yogeshramaswamy608/incident2chaos/releases/download/v0.4.0/kubectl-incident2chaos.tar.gz
+curl -fsSLO https://github.com/yogeshramaswamy608/incident2chaos/releases/download/v0.4.1/kubectl-incident2chaos.tar.gz
 tar -xzf kubectl-incident2chaos.tar.gz kubectl-incident2chaos
 sudo mv kubectl-incident2chaos /usr/local/bin/
 kubectl incident2chaos faults
@@ -104,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: yogeshramaswamy608/incident2chaos@v0.4.0
+      - uses: yogeshramaswamy608/incident2chaos@v0.4.1
         with:
           reports: postmortems/coded
           badge: .github/badges/chaos-coverage.svg
@@ -157,7 +157,7 @@ Code only what the report states. The codes, their definitions and the coding ru
 | `data/codebook.md` | Codebook version 3: 13 trigger codes, 20 fault classes, the mapping to Chaos Mesh and LitmusChaos, the coding rules (CC BY 4.0) |
 | `data/site_terms.md` | The site terms of each provider, with the date they were read |
 | `data/README.md` | The columns of the data files |
-| `dataset/` | The files of the Zenodo dataset record, version 2.0.1, as uploaded there |
+| `dataset/` | The files of the Zenodo dataset record, version 2.0.2, as uploaded there |
 | `deploy/krew/incident2chaos.yaml` | The Krew manifest of the kubectl plugin |
 | `tools/all_faults_coverage.py` | Reruns the comparison of the paper's Section 4.6: reports with a direct match for at least one recorded fault class, and for every recorded fault class |
 | `tools/krkn_check.py` | Reads every Krkn scenario file the tool writes with Krkn's own configuration classes, given a Krkn checkout |
@@ -165,9 +165,10 @@ Code only what the report states. The codes, their definitions and the coding ru
 | `tools/krew/build_plugin.py` | Builds the kubectl plugin file from the release wheel; the release workflow runs it and publishes the package to PyPI |
 | `tests/` | Tests that rerun the figures of the paper's Tables 1 to 3 and its agreement figures, and validate every experiment against the Chaos Mesh and LitmusChaos resource schemas |
 | `benchmark_gap/` | The benchmark gap table: which of the codebook's 20 fault classes three AI SRE benchmarks inject (AIOpsLab, SREGym, ITBench), 294 benchmark rows labelled by the author; its own README says who did what |
+| `docs/action-author-choices.md` | The author's six answers and his decisions for the GitHub Action of release 0.3.0, in his own words |
 | `teaching/incident-to-chaos-lab/` | A two-hour lab for courses in cloud computing, distributed systems and software engineering: the student handout, the instructor guide with its answer key, and the script that checks every command (CC BY 4.0) |
 
-No report text is redistributed. The corpus holds each report's link, its title and date as the provider's index lists them, labels, and short notes that paraphrase the report. A language model proposed every label and wrote the notes of the 403 first-pass rows. The author checked the proposed labels of the 34 pilot rows, agreed with 25 and changed 9, and wrote the one note each of those rows holds.
+No report text is redistributed. The corpus holds each report's link, its title and date as the provider's index lists them, labels, and short notes that paraphrase the report. Who checked, coded and proposed which labels and notes is in [How this was made](#how-this-was-made).
 
 ## Versions the mapping was read from
 
@@ -184,7 +185,7 @@ Cite the paper and the software. The `CITATION.cff` file gives the software cita
 
 > Ramaswamy Y (2026) Which Real Cloud Failures Can Chaos Tools Inject? A Mapping Study of 437 Public Post-Incident Reports and Two Fault Catalogs. In preparation for the Journal of Cloud Computing.
 
-The dataset on Zenodo: https://doi.org/10.5281/zenodo.23973150 (all versions; corpus, codebook, pilot and blind samples, CC BY 4.0). Version 2.0.1 (https://doi.org/10.5281/zenodo.24546515) corrects two sentences of its README on the blind sample and changes no data file. Version 2.0.0 (https://doi.org/10.5281/zenodo.24512007) withdraws the 18 AWS and 42 Cloudflare reports and carries codebook version 3, which changes the injectability of four fault classes; no trigger or fault label of a report that remains changed. Version 1.0.2 (https://doi.org/10.5281/zenodo.24287066) corrects the links of the 81 Microsoft Azure reports, which did not open the reviews in versions 1.0.0 and 1.0.1. Version 1.0.1 (https://doi.org/10.5281/zenodo.24274876) corrected the documentation of version 1.0.0 (https://doi.org/10.5281/zenodo.23973151), the version the paper cites. No label, code or figure differs between versions 1.0.0 to 1.0.2. It is mirrored on Hugging Face at https://huggingface.co/datasets/yogeshramaswamy608/incident2chaos-corpus, and the Zenodo record stays the version of record. The software on Zenodo: https://doi.org/10.5281/zenodo.23973728 (all versions; release 0.4.0 is https://doi.org/10.5281/zenodo.25115296, release 0.3.0 is https://doi.org/10.5281/zenodo.24983767, release 0.2.1 is https://doi.org/10.5281/zenodo.24546641, release 0.2.0 is https://doi.org/10.5281/zenodo.24512569, release 0.1.2 is https://doi.org/10.5281/zenodo.24289017, release 0.1.1 is https://doi.org/10.5281/zenodo.24276565, release 0.1.0 is https://doi.org/10.5281/zenodo.23973729).
+The dataset on Zenodo: https://doi.org/10.5281/zenodo.23973150 (all versions; corpus, codebook, pilot and blind samples, CC BY 4.0). Version 2.0.2 changes documentation only: its README says who did what in one form, with the author's part first, and its LICENSE counts the rows the corpus holds; no data file changed. Version 2.0.1 (https://doi.org/10.5281/zenodo.24546515) corrects two sentences of its README on the blind sample and changes no data file. Version 2.0.0 (https://doi.org/10.5281/zenodo.24512007) withdraws the 18 AWS and 42 Cloudflare reports and carries codebook version 3, which changes the injectability of four fault classes; no trigger or fault label of a report that remains changed. Version 1.0.2 (https://doi.org/10.5281/zenodo.24287066) corrects the links of the 81 Microsoft Azure reports, which did not open the reviews in versions 1.0.0 and 1.0.1. Version 1.0.1 (https://doi.org/10.5281/zenodo.24274876) corrected the documentation of version 1.0.0 (https://doi.org/10.5281/zenodo.23973151), the version the paper cites. No label, code or figure differs between versions 1.0.0 to 1.0.2. It is mirrored on Hugging Face at https://huggingface.co/datasets/yogeshramaswamy608/incident2chaos-corpus, and the Zenodo record stays the version of record. The software on Zenodo: https://doi.org/10.5281/zenodo.23973728 (all versions; release 0.4.0 is https://doi.org/10.5281/zenodo.25115296, release 0.3.0 is https://doi.org/10.5281/zenodo.24983767, release 0.2.1 is https://doi.org/10.5281/zenodo.24546641, release 0.2.0 is https://doi.org/10.5281/zenodo.24512569, release 0.1.2 is https://doi.org/10.5281/zenodo.24289017, release 0.1.1 is https://doi.org/10.5281/zenodo.24276565, release 0.1.0 is https://doi.org/10.5281/zenodo.23973729).
 
 ## How this was made
 
