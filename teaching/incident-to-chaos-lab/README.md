@@ -191,8 +191,10 @@ The codebook, the corpus and the tool: incident2chaos release 0.2.1, https://git
 
 The study: Ramaswamy Y (2026) Which Real Cloud Failures Can Chaos Tools Inject? A Mapping Study of 437 Public Post-Incident Reports and Two Fault Catalogs. In preparation for the Journal of Cloud Computing.
 
-How the corpus was coded: a large language model proposed the labels of all 437 reports. The author checked the proposed labels of the 34 pilot reports, agreed with 25 and changed 9, and coded a sample of 43 reports blind. The labels of the other 403 reports, proposed under the frozen codebook, were not revised afterwards (the corpus file's column `coded_by` says which is which). The author also checked the 20 lines that map each fault class to the two tools and changed four (codebook version 3).
+How the corpus was coded: the author, Yogesh Ramaswamy, checked the proposed labels of the 34 pilot reports, agreed with 25 and changed 9, and coded a sample of 43 reports blind. He also checked the 20 lines that map each fault class to the two tools and changed four (codebook version 3). The corpus file's column `coded_by` says which labels he checked.
 
 This lab is licensed CC BY 4.0. The timing, the setup notes and the answer key are in `INSTRUCTOR.md` beside this file; it sits in a public repository, so students can read it too.
 
-Written under the direction of Yogesh Ramaswamy, author of incident2chaos, by Claude, a large language model from Anthropic, and moved on Nov 25, 2026 to release 0.2.1 and to three GitHub reports, since the corpus no longer holds the Cloudflare reports of the first version. Parts 0 to 3 were run against the code of release 0.2.1 and checked by the script run_lab.py; the workflow lab-check runs all five parts, Part 4 included, on a GitHub runner.
+Written under the direction of Yogesh Ramaswamy, author of incident2chaos, and moved on Nov 25, 2026 to release 0.2.1 and to three GitHub reports, since the corpus no longer holds the Cloudflare reports of the first version. Parts 0 to 3 were run against the code of release 0.2.1 and checked by the script run_lab.py; the workflow lab-check runs all five parts, Part 4 included, on a GitHub runner.
+
+**AI use.** Under the author's direction, Claude, a large language model from Anthropic, wrote this lab and moved it to release 0.2.1. For the corpus, it proposed the labels of all 437 reports, and the labels of the 403 reports outside the pilot were not revised afterwards.

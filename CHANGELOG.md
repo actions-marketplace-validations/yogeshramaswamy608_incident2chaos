@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1, Dec 23, 2026
+
+A documentation release. The tool's code and the data files are unchanged; no label, code or figure changed.
+
+- Every page that says who did what now says it in one form: the author's part first, then the use of AI in one paragraph that starts "AI use.". Changed: the README's sentence under the repository table, which now points to "How this was made", `reports/incident-coverage-report-2026.md`, the teaching lab's handout and instructor guide, `data/README.md` and `dataset/README.md`.
+- `data/LICENSE` and `dataset/LICENSE` counted the rows of dataset versions 1.0.0 to 1.0.2: 447 first-pass rows, and 50 pilot rows of which the author changed 10. They now count the rows the corpus holds since dataset version 2.0.0: 403 first-pass rows, and 34 pilot rows of which he changed 9.
+- `docs/action-author-choices.md` is new: the author's six answers and his decisions for the GitHub Action of release 0.3.0, in his own words.
+- `dataset/` holds the files of Zenodo dataset version 2.0.2, which carries the same two documentation changes and no change to a data file.
+- The README's install lines name release 0.4.1, and `tools/coverage_report.py` writes the report's closing paragraphs in the same form; rerun at this release it gives the report's figures unchanged.
+- `benchmark_gap/`, the benchmark gap table, is in a release for the first time: which of the 20 fault classes the problem lists of AIOpsLab, SREGym and ITBench inject, released Dec 21, 2026 and corrected by the author's implementation-level review on Dec 23, 2026 (`benchmark_gap/README.md`). `benchmark_gap/matching_rule.md` now notes the one count of his that differs from the table, and the page has a license section.
+
 ## 0.4.0, Dec 11, 2026
 
 - The Krkn output:

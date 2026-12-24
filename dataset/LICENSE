@@ -8,6 +8,7 @@ Attribution: Yogesh Ramaswamy (2026), corpus and codebook of “Which Real Cloud
 
 The reports themselves belong to their publishers and are not included. The corpus holds
 only each report's link, its title and date as the publisher's index lists them,
-labels, and short notes that paraphrase the report. A language model proposed every
-label and wrote the notes of the 447 first-pass rows; the author checked the labels of
-the 50 pilot rows and changed 10.
+labels, and short notes that paraphrase the report. The author checked the proposed
+labels of the 34 pilot rows, changed 9 and wrote the notes of those rows. AI use:
+Claude, a large language model from Anthropic, proposed every label and wrote the
+notes of the 403 first-pass rows.

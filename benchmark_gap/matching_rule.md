@@ -1,6 +1,6 @@
 # His matching rule, word for word
 
-Copied by script from the workbook page "Benchmark matching rule" (Mon Dec 14, 2026). The questions are in bold; every other line is his.
+Copied by script from the workbook page "Benchmark matching rule" (Mon Dec 14, 2026). The questions are in bold; every other line is his. One count of his differs from the table: he wrote 152 registered and 17 unregistered identifiers, and at the pinned commit the 169 are 147 registered and 22 not registered (11 with no registry entry, 7 commented-out entries, 4 named only in the saturated list). His rule is applied to those counts, as `README.md` reports.
 
 **Your matching rule. When does a fault in one of the three lists count as a match to one of your codebook classes? Why?**
 
