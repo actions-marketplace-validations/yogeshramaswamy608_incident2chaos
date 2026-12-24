@@ -10,7 +10,9 @@ The data of the study “Which Real Cloud Failures Can Chaos Tools Inject? A Map
 | Google Cloud incident reports (`Google Cloud incident report`) | 172 | status.cloud.google.com |
 | GitHub monthly availability reports, one row per incident heading (`GitHub availability report`) | 184 | github.blog |
 
-Incident dates run from Jul 13, 2020 to Oct 19, 2026. `retrieved_utc` records when each source's pages were last saved, between 01:10 and 01:14 UTC on Nov 4, 2026. Each provider's site terms are in `site_terms.md`, with the date they were read. No report text is redistributed: each row holds the report's link, its title and date as the provider's index lists them, labels, and short notes that paraphrase the report. A language model proposed every label of corpus.csv and wrote the notes of the 403 first-pass rows; the author checked the proposed labels of the 34 pilot rows, agreed with 25 and changed 9. The author wrote the 34 notes of the pilot rows with his check.
+Incident dates run from Jul 13, 2020 to Oct 19, 2026. `retrieved_utc` records when each source's pages were last saved, between 01:10 and 01:14 UTC on Nov 4, 2026. Each provider's site terms are in `site_terms.md`, with the date they were read. No report text is redistributed: each row holds the report's link, its title and date as the provider's index lists them, labels, and short notes that paraphrase the report. The author, Yogesh Ramaswamy, checked the proposed labels of the 34 pilot rows, agreed with 25 and changed 9, and wrote the 34 notes of those rows with his check. He also coded the blind sample of blind_sample.csv without seeing the proposed labels.
+
+**AI use.** Claude, a large language model from Anthropic, proposed every label of corpus.csv and wrote the notes of the 403 first-pass rows, whose labels were not revised afterwards.
 
 ## corpus.csv
 
@@ -44,6 +46,10 @@ The 34 pilot reports, of the 50 of versions 1.0.0 to 1.0.2 (random seed 20261103
 ## fault_classes.json and triggers.json
 
 The codes of sections 2 and 3 of the codebook, parsed by `tools/build_data.py`, with the injectability rule of each fault class (in codebook version 3 every class has one value for all sources). The short name of each fault class is the one in the paper's Table 2.
+
+## What version 2.0.2 changes
+
+Dataset version 2.0.2 (tool release 0.4.1) changes documentation only: this file and the dataset's README say who did what in one form, with the author's part first, and both LICENSE files count the rows the corpus holds, 403 first-pass rows and 34 pilot rows, of which the author changed 9. No data file changed.
 
 ## What version 2.0.1 corrects
 

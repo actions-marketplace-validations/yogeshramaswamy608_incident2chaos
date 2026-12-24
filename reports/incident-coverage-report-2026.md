@@ -66,4 +66,6 @@ pip install git+https://github.com/yogeshramaswamy608/incident2chaos@v0.2.1
 incident2chaos coverage --by source
 ```
 
-The corpus holds each report's link and labels, never its text. A language model proposed the labels of all 437 reports. The author checked the codebook's mapping of the 20 fault classes to the two catalogs and changed four (codebook version 3). The author checked the proposed labels of the 34-report pilot and changed 9. The labels of the other 403 reports, proposed under the frozen codebook, were not revised afterwards; the author coded a sample of 43 of them blind (injectability agreement 39 of 42, Cohen's kappa 0.86, under codebook version 3). Data: CC BY 4.0. Code: Apache 2.0.
+The corpus holds each report's link and labels, never its text. The author, Yogesh Ramaswamy, checked the proposed labels of the 34-report pilot and changed 9, coded a sample of 43 of the other 403 reports blind (injectability agreement 39 of 42, Cohen's kappa 0.86, under codebook version 3), and checked the codebook's mapping of the 20 fault classes to the two catalogs and changed four (codebook version 3). Data: CC BY 4.0. Code: Apache 2.0.
+
+**AI use.** Claude, a large language model from Anthropic, proposed the labels of all 437 reports. The labels of the 403 reports outside the pilot, proposed under the frozen codebook, were not revised afterwards.
