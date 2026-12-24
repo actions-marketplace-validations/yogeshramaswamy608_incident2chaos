@@ -20,7 +20,7 @@ on:
         default: "3"
 permissions:
   id-token: write
-  contents: write  # only to push this run's three result files to the branch gap-results-<model>
+  contents: write  # only to push this run's three result files to the branch gap-results-run-<run number>
 jobs:
   classify:
     runs-on: ubuntu-24.04
@@ -49,12 +49,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "gap-results-$MODEL-$LIMIT"
+          git checkout -B "gap-results-run-$GITHUB_RUN_ID"
           mkdir -p "results/$MODEL" && mv results.jsonl coverage.csv not_credited.json "results/$MODEL/"
           git add -f "results/$MODEL"
-          git commit -m "Benchmark gap table results, $MODEL, run $GITHUB_RUN_ID"
-          git push -f origin "gap-results-$MODEL-$LIMIT"
+          git commit -m "Benchmark gap table results, run $GITHUB_RUN_ID"
+          git push origin "gap-results-run-$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@v4
         with:
-          name: benchmark-gap-table-${{ inputs.model }}
+          name: benchmark-gap-table-results
           path: results/${{ inputs.model }}/
