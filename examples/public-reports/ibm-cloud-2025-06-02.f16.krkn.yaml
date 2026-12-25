@@ -1,0 +1,26 @@
+# incident2chaos 0.4.1, tool: krkn (krkn-chaos/krkn commit 4d67540)
+# report: Failures accessing and managing Cloud services across multiple regions
+# link: https://cloud.ibm.com/status/incident-reports
+# fault class: F16 Internal dependency unavailable
+# Krkn: approximation, the author's line: F16 Provider-owned dependency becomes unavailable (approximation) – Aurora Disruption blocks the selected pod’s connections to Aurora. The database can still serve other callers.
+# Approximation: Aurora Disruption blocks the target pods' MySQL and PostgreSQL connections (ports 3306 and 5432); the database still serves other callers
+# Changed after the tool wrote the file: the port is 443 in place of 3306 and 5432, because the dependency
+# in this report is an identity service (IAM), whose public API is served over HTTPS, not a database.
+- id: pod_network_filter
+  image: quay.io/krkn-chaos/krkn-hub-multiarch:workload-krkn-network-chaos
+  wait_duration: 0
+  test_duration: 20
+  label_selector: app=my-service
+  service_account: ''
+  taints: []
+  namespace: shop
+  instance_count: 1
+  execution: parallel
+  interfaces: []
+  target: ''
+  ingress: false
+  egress: true
+  ports:
+  - 443
+  protocols:
+  - tcp

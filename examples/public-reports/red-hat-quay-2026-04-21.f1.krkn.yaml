@@ -1,0 +1,12 @@
+# incident2chaos 0.4.1, tool: krkn (krkn-chaos/krkn commit 4d67540)
+# report: Quay.io Push/Pull Degraded
+# link: https://status.redhat.com/incidents/rgf6sx9lcjyd
+# fault class: F1 Process or pod crash
+# Krkn: direct, the author's line: F1 Process or pod crash (direct) – kill-pods terminates selected pods.
+# kill-pods: one target pod killed
+- id: kill-pods
+  config:
+    namespace_pattern: ^shop$
+    label_selector: app=my-service
+    kill: 1
+    krkn_pod_recovery_time: 120
