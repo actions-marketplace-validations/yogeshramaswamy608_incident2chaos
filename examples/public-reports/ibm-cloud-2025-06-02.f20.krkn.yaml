@@ -1,0 +1,25 @@
+# incident2chaos 0.4.1, tool: krkn (krkn-chaos/krkn commit 4d67540)
+# report: Failures accessing and managing Cloud services across multiple regions
+# link: https://cloud.ibm.com/status/incident-reports
+# fault class: F20 Overload or retry storm
+# Krkn: approximation, the author's line: F20 Overload or retry storm (approximation) – HTTP Load sets the request rate. Queue buildup and retries depend on the service and its clients.
+# Approximation: HTTP Load at 500 requests a second per attacker pod; queue buildup and retries depend on the service and its clients
+- http_load_scenario:
+    runs: 1
+    number-of-pods: 2
+    namespace: shop
+    image: quay.io/krkn-chaos/krkn-hub-multiarch:workload-krkn-http-load
+    attacker-nodes: {}
+    targets:
+      endpoints:
+      - url: http://my-service.shop.svc.cluster.local/
+        method: GET
+    rate: 500/1s
+    duration: 20s
+    workers: 10
+    max_workers: 100
+    connections: 100
+    timeout: 10s
+    keepalive: true
+    http2: true
+    insecure: false

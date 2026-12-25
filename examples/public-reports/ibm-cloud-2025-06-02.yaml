@@ -1,0 +1,11 @@
+# A coded report: the labels are the author's, under the codebook in data/codebook.md.
+# Outside the released corpus. One report covers the incidents of Jun 2 and Jun 4, 2025.
+id: INC9125645
+title: Failures accessing and managing Cloud services across multiple regions
+url: https://cloud.ibm.com/status/incident-reports
+source: IBM Cloud incident report
+trigger: T1
+faults:
+- F16
+- F20
+primary_fault: F16

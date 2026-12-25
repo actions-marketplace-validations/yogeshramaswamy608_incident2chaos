@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `examples/public-reports/` is new: four experiments built from three public incident reports (Microsoft Azure of Dec 26, 2024, Red Hat of Apr 21, 2026 and IBM Cloud of Jun 2 and Jun 4, 2025), with the author's labels in his own words, what each file leaves out and what was seen when it ran on a kind cluster. The tool's code and the data files are unchanged.
+
 ## 0.4.1, Dec 23, 2026
 
 A documentation release. The tool's code and the data files are unchanged; no label, code or figure changed.
