@@ -1,0 +1,10 @@
+# A coded report: the labels are the author's, under the codebook in data/codebook.md.
+# Outside the released corpus.
+id: rgf6sx9lcjyd
+title: Quay.io Push/Pull Degraded
+url: https://status.redhat.com/incidents/rgf6sx9lcjyd
+source: Red Hat status page
+trigger: T1
+faults:
+- F1
+primary_fault: F1

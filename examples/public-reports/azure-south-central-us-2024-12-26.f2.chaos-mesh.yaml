@@ -1,0 +1,27 @@
+# incident2chaos 0.4.1, tool: chaos-mesh
+# report: Post Incident Review (PIR) – Services impacted after zonal power issue – South Central US
+# link: https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0
+# trigger: T8
+
+# F2 Node, VM or instance loss: injectability A (direct)
+# PodChaos pod-failure on every target pod, standing in for the lost node; for a cloud VM use AWSChaos ec2-stop, GCPChaos node-stop or AzureChaos vm-stop
+---
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: i2c-f2-cnf4-n-0
+  namespace: shop
+  annotations:
+    incident2chaos.io/report: https://azure.status.microsoft/en-us/status/history/?trackingId=CNF4-N_0
+    incident2chaos.io/fault-class: F2 Node, VM or instance loss
+    incident2chaos.io/injectability: A (direct)
+    incident2chaos.io/version: 0.4.1
+spec:
+  selector:
+    namespaces:
+    - shop
+    labelSelectors:
+      app: my-service
+  mode: all
+  action: pod-failure
+  duration: 60s
